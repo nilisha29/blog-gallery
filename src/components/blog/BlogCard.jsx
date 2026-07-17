@@ -1,6 +1,5 @@
 import {
   Badge,
-  Button,
   Card,
   Group,
   Image,
@@ -14,31 +13,57 @@ import { getCategoryColor } from "../../utils/getCategoryColor";
 function BlogCard({ blog }) {
   return (
     <Card
+      component={Link}
+      to={`/blogs/${blog.slug}`}
       shadow="sm"
       padding="lg"
       radius="md"
       withBorder
       style={{
         height: "100%",
-        transition: "0.2s",
-         display: "flex",
+        display: "flex",
         flexDirection: "column",
+        textDecoration: "none",
+        color: "inherit",
+        cursor: "pointer",
+        transition: "transform 0.2s ease, box-shadow 0.2s ease",
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.transform = "translateY(-4px)";
+        e.currentTarget.style.boxShadow =
+          "0 8px 20px rgba(0,0,0,0.12)";
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.transform = "translateY(0)";
+        e.currentTarget.style.boxShadow = "";
       }}
     >
       <Card.Section>
         <Image
           src={blog.coverImage}
-          height={220}
+          h={220}
+          fit="cover"
           alt={blog.title}
         />
       </Card.Section>
 
-      <Group justify="space-between" mt="md">
-        <Badge color={getCategoryColor(blog.category)}>
+      <Group
+        justify="space-between"
+        align="center"
+        mt="md"
+      >
+        <Badge
+          radius="md"
+          color={getCategoryColor(blog.category)}
+        >
           {blog.category}
         </Badge>
 
-        <Text size="xs" c="dimmed">
+        <Text
+          size="xs"
+          c="dimmed"
+          ta="right"
+        >
           {formatDate(blog.date)}
         </Text>
       </Group>
@@ -47,9 +72,10 @@ function BlogCard({ blog }) {
         fw={700}
         size="lg"
         mt="sm"
-         style={{
-         minHeight: 64,
-  }}
+        style={{
+          minHeight: 60,
+          lineHeight: 1.4,
+        }}
       >
         {blog.title}
       </Text>
@@ -58,32 +84,41 @@ function BlogCard({ blog }) {
         size="sm"
         c="dimmed"
         mt="xs"
-         style={{
-        minHeight: 24,
-      }}
+        style={{
+          minHeight: 24,
+        }}
       >
-        By {blog.author}
+        By{" "}
+        <Text
+          span
+          fw={500}
+          c="dark"
+        >
+          {blog.author}
+        </Text>
       </Text>
 
       <Text
-      c="dimmed"
-       size="sm"
-       mt="xs"
-      style={{
-      minHeight: 95,
-  }}
+        size="sm"
+        c="dimmed"
+        mt="sm"
+        style={{
+          minHeight: 70,
+          lineHeight: 1.6,
+        }}
       >
         {blog.shortDescription}
       </Text>
 
-      <Button
-        component={Link}
-        to={`/blogs/${blog.slug}`}
-        fullWidth
+      <Text
         mt="auto"
+        pt="lg"
+        fw={600}
+        size="sm"
+        c="blue"
       >
-        Read More
-      </Button>
+        Read More →
+      </Text>
     </Card>
   );
 }

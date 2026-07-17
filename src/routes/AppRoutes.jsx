@@ -4,7 +4,7 @@ import Blogs from "../pages/Blogs";
 import BlogDetails from "../pages/BlogDetails";
 import GalleryDetails from "../pages/GalleryDetails";
 import Login from "../pages/Login";
-import AddBlog from "../pages/AddBlog";
+
 
 import ProtectedRoute from "./ProtectedRoute";
 import NotFound from "../pages/NotFound";
@@ -37,14 +37,6 @@ function AppRoutes() {
         element={<Login />}
       />
 
-      <Route
-        path="/add-blog"
-        element={
-          <ProtectedRoute>
-            <AddBlog />
-          </ProtectedRoute>
-        }
-      />
 
       <Route
         path="*"

@@ -12,6 +12,8 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { notifications } from "@mantine/notifications";
 import useAuth from "../hooks/useAuth";
 
+import ContainerWrapper from "../components/shared/ContainerWrapper";
+
 function Login() {
   const { user, login } = useAuth();
 
@@ -50,23 +52,23 @@ function Login() {
 };
 
   return (
-    <Container size={420} py="xl">
+    <ContainerWrapper size="xs">
       <Paper shadow="md" p="xl" radius="md" withBorder>
         <Title order={2} ta="center" mb="xl">
           Login
         </Title>
 
         <Text
-  ta="center"
-  c="dimmed"
-  size="sm"
-  mt={5}
-  mb="xl"
->
-  Sign in to add and manage blogs.
-</Text>
+          ta="center"
+          c="dimmed"
+          size="sm"
+          mt={5}
+          mb="xl"
+         >
+     Sign in to add blogs.
 
-        <form onSubmit={handleSubmit}>
+   </Text>
+     <form onSubmit={handleSubmit}>
           <TextInput
             label="Username"
             value={username}
@@ -95,7 +97,7 @@ function Login() {
           </Button>
         </form>
       </Paper>
-    </Container>
+    </ContainerWrapper>
   );
 }
 

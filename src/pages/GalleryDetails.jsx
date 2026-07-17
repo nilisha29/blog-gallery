@@ -1,68 +1,92 @@
-import { Container, Image, Text, Title, Button, Group } from "@mantine/core";
-import { useParams } from "react-router-dom";
-import { Link } from "react-router-dom";
+import {
+  Button,
+  Divider,
+  Group,
+  Image,
+  Text,
+  Title,
+} from "@mantine/core";
+import { Link, useParams } from "react-router-dom";
+
 import { getImageBySlug } from "../services/blogService";
+import ContainerWrapper from "../components/shared/ContainerWrapper";
 
 function GalleryDetails() {
   const { slug } = useParams();
 
-
   const selectedImage = getImageBySlug(slug);
+
   if (!selectedImage) {
     return (
+      <ContainerWrapper>
+        <Title order={2}>
+          Image Not Found
+        </Title>
 
-      <Container size="sm" py={80}>
-  <Title order={2}>Image Not Found</Title>
+        <Text
+          c="dimmed"
+          mt="md"
+        >
+          The image you are looking for does not exist.
+        </Text>
 
-  <Text c="dimmed" mt="md">
-    The image you are looking for does not exist.
-  </Text>
-
-  <Button
-    component={Link}
-    to="/blogs"
-    mt="xl"
-  >
-    Back to Blogs
-  </Button>
-</Container>
+        <Button
+          component={Link}
+          to="/blogs"
+          mt="xl"
+        >
+          Back to Blogs
+        </Button>
+      </ContainerWrapper>
     );
   }
 
   return (
-    <Container size="md" py="xl">
-      <Title mb="lg">
+    <ContainerWrapper>
+      <Title
+        order={2}
+        mb={5}
+      >
         {selectedImage.title}
       </Title>
+
+      <Text
+        c="dimmed"
+        mb="xl"
+      >
+        Explore this gallery image in full size.
+      </Text>
 
       <Image
         src={selectedImage.image}
         alt={selectedImage.title}
         radius="md"
-        fit="contain"
+        h={450}
+        fit="cover"
       />
 
       <Text
-       mt="lg"
-         size="lg"
-  c="dimmed"
+        mt="xl"
+        size="lg"
+        c="dimmed"
+        lh={1.8}
       >
         {selectedImage.description}
       </Text>
 
-      <Group justify="center" mt={50}>
-  <Button
-    component={Link}
-    to="/blogs"
-    variant="light"
-  >
-    Back to Blogs
-  </Button>
-</Group>
+      <Divider my="xl" />
 
-    </Container>
-
-    
+      <Group justify="center">
+        <Button
+          component={Link}
+          to="/blogs"
+          variant="light"
+          size="md"
+        >
+          ← Back to Blogs
+        </Button>
+      </Group>
+    </ContainerWrapper>
   );
 }
 

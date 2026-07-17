@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   Button,
   Select,
@@ -6,95 +5,86 @@ import {
   Textarea,
   TextInput,
 } from "@mantine/core";
+import { useForm } from "@mantine/form";
+
 import { CATEGORIES } from "../../constants/categories";
 
 function BlogForm({ onSubmit }) {
-  const [title, setTitle] = useState("");
-  const [category, setCategory] = useState("");
-  const [author, setAuthor] = useState("");
-  const [shortDescription, setShortDescription] = useState("");
-  const [content, setContent] = useState("");
+  const form = useForm({
+    initialValues: {
+      title: "",
+      category: "",
+      author: "",
+      shortDescription: "",
+      content: "",
+    },
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
+    validate: {
+      title: (value) =>
+        value.trim() ? null : "Title is required",
 
-    onSubmit({
-      title,
-      category,
-      author,
-      shortDescription,
-      content,
-    });
+      category: (value) =>
+        value ? null : "Category is required",
 
-    setTitle("");
-    setCategory("");
-    setAuthor("");
-    setShortDescription("");
-    setContent("");
+      author: (value) =>
+        value.trim() ? null : "Author is required",
+
+      shortDescription: (value) =>
+        value.trim()
+          ? null
+          : "Short description is required",
+
+      content: (value) =>
+        value.trim() ? null : "Content is required",
+    },
+  });
+
+  const handleSubmit = (values) => {
+    onSubmit(values);
+    form.reset();
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={form.onSubmit(handleSubmit)}>
       <Stack>
         <TextInput
           label="Title"
           placeholder="Enter blog title"
-          value={title}
-          onChange={(event) => setTitle(event.target.value)}
-          required
+          {...form.getInputProps("title")}
         />
 
         <Select
           label="Category"
           placeholder="Select category"
-          data={CATEGORIES.filter(category => category !== "All")}
-          value={category}
-          onChange={setCategory}
-          required
+          data={CATEGORIES.filter(
+            (category) => category !== "All"
+          )}
+          {...form.getInputProps("category")}
         />
 
         <TextInput
           label="Author"
-          placeholder="Enter Author name"
-          value={author}
-          onChange={(event) => setAuthor(event.target.value)}
-          required
+          placeholder="Enter author name"
+          {...form.getInputProps("author")}
         />
 
         <Textarea
           label="Short Description"
           placeholder="Write short description"
           minRows={3}
-          value={shortDescription}
-          onChange={(event) =>
-            setShortDescription(event.target.value)
-          }
-          required
+          {...form.getInputProps("shortDescription")}
         />
 
         <Textarea
           label="Content"
           placeholder="Write your blog content"
           minRows={6}
-          value={content}
-          onChange={(event) =>
-            setContent(event.target.value)
-          }
-          required
+          {...form.getInputProps("content")}
         />
 
-        <Button
-        type="submit"
-       disabled={
-    !title.trim() ||
-    !category ||
-    !author.trim() ||
-    !shortDescription.trim() ||
-    !content.trim()
-  }
->
-  Add Blog
-</Button>
+        <Button type="submit">
+          Add Blog
+        </Button>
       </Stack>
     </form>
   );

@@ -1,7 +1,9 @@
+import dayjs from "dayjs";
+import relativeTime from "dayjs/plugin/relativeTime";
+
+dayjs.extend(relativeTime);
+
 export const formatDate = (date) => {
-  return new Date(date).toLocaleDateString("en-US", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
+  return `${dayjs(date).format("DD MMM YYYY")} • ${dayjs(date).fromNow()}`;
 };
+

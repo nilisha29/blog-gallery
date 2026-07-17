@@ -9,6 +9,8 @@ import "@mantine/core/styles.css";
 import App from "./App";
 import AuthProvider from "./context/AuthContext";
 
+import ScrollToTop from "./components/common/ScrollToTop";
+
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
 
@@ -16,7 +18,8 @@ ReactDOM.createRoot(document.getElementById("root")).render(
   <Notifications />
 
   <BrowserRouter>
-    <AuthProvider>
+  <ScrollToTop />
+    <AuthProvider>     
       <App />
     </AuthProvider>
   </BrowserRouter>

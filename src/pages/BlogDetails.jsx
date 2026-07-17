@@ -1,7 +1,6 @@
 import {
   Badge,
   Button,
-  Container,
   Divider,
   Group,
   Image,
@@ -16,6 +15,8 @@ import { getBlogBySlug } from "../services/blogService";
 import { formatDate } from "../utils/formatDate";
 import { getCategoryColor } from "../utils/getCategoryColor";
 
+import ContainerWrapper from "../components/shared/ContainerWrapper";
+
 function BlogDetails() {
   const { slug } = useParams();
 
@@ -23,10 +24,13 @@ function BlogDetails() {
 
   if (!blog) {
     return (
-      <Container size="sm" py={80}>
+      <ContainerWrapper>
         <Title order={2}>Blog Not Found</Title>
 
-        <Text mt="md" c="dimmed">
+        <Text
+          mt="md"
+          c="dimmed"
+        >
           The blog you are looking for does not exist.
         </Text>
 
@@ -37,81 +41,84 @@ function BlogDetails() {
         >
           Back to Blogs
         </Button>
-      </Container>
+      </ContainerWrapper>
     );
   }
 
   return (
-    <Container size="lg" py="xl">
-      {/* Category */}
-      <Badge color={getCategoryColor(blog.category)}>
-        {blog.category}
+    <ContainerWrapper>
+
+      <Badge
+        color={getCategoryColor(blog.category)}
+        radius="md"
+        size="md"
+        variant="filled"
+      >
+        {blog.category.toUpperCase()}
       </Badge>
 
-      {/* Title */}
       <Title
         order={1}
         mt="md"
+        mb="md"
       >
         {blog.title}
       </Title>
 
-      {/* Short Description */}
       <Text
-        mt="md"
         size="lg"
         c="dimmed"
+        mb="xl"
+        lh={1.7}
       >
         {blog.shortDescription}
       </Text>
 
-      {/* Author & Date */}
       <Group
-        gap="lg"
-        mt="md"
+        gap="xl"
+        mb="xl"
       >
         <Text c="dimmed">
-          Author: {blog.author}
+          <strong>Author:</strong> {blog.author}
         </Text>
 
         <Text c="dimmed">
-          Published: {formatDate(blog.date)}
+          <strong>Published:</strong> {formatDate(blog.date)}
         </Text>
       </Group>
 
-      {/* Cover Image */}
-   <Image
-  src={blog.coverImage}
-  alt={blog.title}
-  fit="contain"
-   h={350}
-   mt="xl"
-  radius="md"
-/>
+      <Image
+        src={blog.coverImage}
+        alt={blog.title}
+        radius="md"
+        h={450}
+        fit="cover"
+      />
+
       <Divider my="xl" />
 
-      {/* Blog Content */}
       <Text
-        size="md"
+        size="lg"
+        lh={1.9}
         style={{
-          lineHeight: 1.9,
           whiteSpace: "pre-line",
         }}
       >
         {blog.content}
       </Text>
 
-      <Divider my={50} />
+      <Divider my={60} />
 
-      {/* Gallery */}
-      <Title order={2}>
+      <Title
+        order={2}
+        mb={6}
+      >
         Gallery
       </Title>
 
       <Text
         c="dimmed"
-        mb="lg"
-        mt={5}
+        mb="xl"
       >
         Explore more images related to this blog.
       </Text>
@@ -120,17 +127,19 @@ function BlogDetails() {
 
       <Group
         justify="center"
-        mt={50}
+        mt={60}
       >
         <Button
           component={Link}
           to="/blogs"
           variant="light"
+          size="md"
         >
           Back to Blogs
         </Button>
       </Group>
-    </Container>
+
+    </ContainerWrapper>
   );
 }
 

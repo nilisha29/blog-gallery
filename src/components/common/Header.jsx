@@ -1,30 +1,30 @@
 import {
   Button,
-  Container,
   Group,
   Title,
 } from "@mantine/core";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { notifications } from "@mantine/notifications";
+
 import useAuth from "../../hooks/useAuth";
+import ContainerWrapper from "../shared/ContainerWrapper";
 
-function Header() {
+function Header({ onOpenAddBlog }) {
   const { user, logout } = useAuth();
-  const navigate = useNavigate();
 
-const handleLogout = () => {
-  logout();
+  const handleLogout = () => {
+    logout();
 
-  notifications.show({
-    title: "Success",
-    message: "Logged out successfully.",
-    color: "green",
-    position: "top-right",
-  });
-};
+    notifications.show({
+      title: "Success",
+      message: "Logged out successfully.",
+      color: "green",
+      position: "top-right",
+    });
+  };
 
   return (
-    <Container py="md">
+    <ContainerWrapper py="md">
       <Group justify="space-between">
         <Title
           component={Link}
@@ -48,33 +48,28 @@ const handleLogout = () => {
 
           {user && (
             <Button
-              component={NavLink}
-              to="/add-blog"
               variant="subtle"
+              onClick={onOpenAddBlog}
             >
               Add Blog
             </Button>
           )}
 
           {!user ? (
-            <Button
-              component={NavLink}
-              to="/login"
-            >
+            <Button component={NavLink} to="/login">
               Login
             </Button>
           ) : (
-
             <Button
-             color="red"
+              color="red"
               onClick={handleLogout}
-              >
+            >
               Logout
-</Button>
+            </Button>
           )}
         </Group>
       </Group>
-    </Container>
+    </ContainerWrapper>
   );
 }
 

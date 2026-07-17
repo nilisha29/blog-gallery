@@ -1,4 +1,4 @@
-import { Container, Group, Pagination, Title } from "@mantine/core";
+import { Container, Group, Pagination, Title, Text } from "@mantine/core";
 
 import BlogGrid from "../components/blog/BlogGrid";
 
@@ -6,7 +6,8 @@ import FilterBar from "../components/filters/FilterBar";
 import SearchBar from "../components/filters/SearchBar";
 import SortBar from "../components/filters/SortBar";
 
-import useBlogs from "../hooks/useBlogs";
+
+import useBlog from "../hooks/useBlog";
 import useFiltering from "../hooks/useFiltering";
 import usePagination from "../hooks/usePagination";
 import useSearch from "../hooks/useSearch";
@@ -15,8 +16,10 @@ import useSorting from "../hooks/useSorting";
 import Loading from "../components/common/Loading";
 import EmptyState from "../components/common/EmptyState";
 
+import ContainerWrapper from "../components/shared/ContainerWrapper";
+
 function Blogs() {
-  const { blogs, loading } = useBlogs();
+  const { blogs, loading } = useBlog();
 
   const {
     searchedBlogs,
@@ -47,18 +50,20 @@ function Blogs() {
     return <Loading />;
   }
 
-  const handleReset = () => {
-    setSearchTerm("");
-    setSelectedCategory("All");
-    setSortBy("Newest");
-    setActivePage(1);
-  };
-
   return (
-    <Container py="xl">
-      <Title mb="xl">
-        Blogs
-      </Title>
+    <ContainerWrapper>
+
+
+      <Title order={1}>
+           Blogs
+       </Title>
+
+        <Text
+           c="dimmed"
+           mb="xl"
+           >
+         Discover articles across different categories.
+        </Text>
 
       <Group
         grow
@@ -80,6 +85,7 @@ function Blogs() {
           onChange={setSortBy}
         />
       </Group>
+    
 
       {paginatedBlogs.length === 0 ? (
         <EmptyState
@@ -93,6 +99,7 @@ function Blogs() {
           <Group
             justify="center"
             mt="xl"
+            mb="xl"
           >
             <Pagination
               value={activePage}
@@ -102,7 +109,7 @@ function Blogs() {
           </Group>
         </>
       )}
-    </Container>
+ </ContainerWrapper>
   );
 }
 
